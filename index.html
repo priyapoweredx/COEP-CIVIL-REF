@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plumbing Engineering — Viva Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #12151c;
+    --surface2: #1a1f2b;
+    --border: #2a3045;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #7fff6b;
+    --accent4: #f5a623;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --u1: #00d4ff;
+    --u2: #ff6b35;
+    --u3: #a78bfa;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+  /* TOP BANNER */
+  .banner {
+    background: linear-gradient(135deg, #00d4ff22, #ff6b3511, #7fff6b11);
+    border-bottom: 1px solid var(--accent);
+    padding: 28px 40px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    background-color: rgba(10,12,16,0.92);
+  }
+  .banner-left h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .banner-left p { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  /* search bar */
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #globalSearch {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 7px 14px 7px 36px;
+    width: 220px;
+    outline: none;
+    transition: border-color 0.2s, width 0.2s;
+  }
+  #globalSearch:focus { border-color: var(--accent); width: 280px; }
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+  .search-wrap { position: relative; }
+  .search-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  /* highlight search matches */
+  mark { background: rgba(0,212,255,0.25); color: var(--accent); border-radius: 2px; padding: 0 1px; }
+  .hidden-by-search { display: none !important; }
+  /* NAV */
+  .unit-nav {
+    display: flex;
+    gap: 10px;
+    padding: 14px 40px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .unit-btn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 7px 18px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .u1-btn { background: rgba(0,212,255,0.15); color: var(--u1); border: 1px solid var(--u1); }
+  .u2-btn { background: rgba(255,107,53,0.15); color: var(--u2); border: 1px solid var(--u2); }
+  .u3-btn { background: rgba(167,139,250,0.15); color: var(--u3); border: 1px solid var(--u3); }
+  .unit-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+  /* LAYOUT */
+  .container { max-width: 1320px; margin: 0 auto; padding: 30px 40px 80px; }
+  /* UNIT HEADERS */
+  .unit-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 22px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid;
+  }
+  .unit-header.u1 { border-color: var(--u1); }
+  .unit-header.u2 { border-color: var(--u2); }
+  .unit-header.u3 { border-color: var(--u3); }
+  .unit-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .u1 .unit-badge { background: rgba(0,212,255,0.15); color: var(--u1); }
+  .u2 .unit-badge { background: rgba(255,107,53,0.15); color: var(--u2); }
+  .u3 .unit-badge { background: rgba(167,139,250,0.15); color: var(--u3); }
+  .unit-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .hrs { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); margin-left: auto; }
+  /* GRID */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid-wide { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .card.u1::before { background: var(--u1); }
+  .card.u2::before { background: var(--u2); }
+  .card.u3::before { background: var(--u3); }
+  .card.accent::before { background: var(--accent4); }
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .card.u1 h3 { color: var(--u1); }
+  .card.u2 h3 { color: var(--u2); }
+  .card.u3 h3 { color: var(--u3); }
+  .card.accent h3 { color: var(--accent4); }
+  /* DEFINITION PAIRS */
+  .def-list { display: flex; flex-direction: column; gap: 7px; }
+  .def-item { display: grid; grid-template-columns: auto 1fr; gap: 0; }
+  .def-term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(0,212,255,0.1);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 4px 0 0 4px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+  }
+  .def-term.orange { background: rgba(255,107,53,0.12); color: var(--u2); }
+  .def-term.purple { background: rgba(167,139,250,0.12); color: var(--u3); }
+  .def-term.gold { background: rgba(245,166,35,0.12); color: var(--accent4); }
+  .def-term.green { background: rgba(127,255,107,0.12); color: var(--accent3); }
+  .def-val {
+    font-size: 0.82rem;
+    color: var(--text);
+    background: var(--surface2);
+    padding: 3px 10px;
+    border-radius: 0 4px 4px 0;
+    display: flex;
+    align-items: center;
+  }
+  /* SIMPLE LIST */
+  ul.list { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+  ul.list li { font-size: 0.83rem; color: var(--text); }
+  ul.list li strong { color: var(--accent); }
+  ul.list.orange li strong { color: var(--u2); }
+  ul.list.purple li strong { color: var(--u3); }
+  ul.list.gold li strong { color: var(--accent4); }
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; border-radius: 8px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.78rem; min-width: 400px; }
+  .tbl thead th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 9px 10px;
+    background: var(--surface2);
+    color: var(--muted);
+    border-bottom: 2px solid var(--border);
+    text-align: left;
+    position: sticky;
+    top: 0;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    transition: color 0.15s;
+  }
+  .tbl thead th:hover { color: var(--text); }
+  .tbl thead th .sort-icon { display: inline-block; margin-left: 5px; opacity: 0.4; font-size: 0.6rem; }
+  .tbl thead th.sort-asc .sort-icon,
+  .tbl thead th.sort-desc .sort-icon { opacity: 1; color: var(--accent); }
+  .tbl thead th.sort-asc .sort-icon::after { content: '▲'; }
+  .tbl thead th.sort-desc .sort-icon::after { content: '▼'; }
+  .tbl thead th:not(.sort-asc):not(.sort-desc) .sort-icon::after { content: '⇅'; }
+  .tbl tbody td {
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(42,48,69,0.5);
+    vertical-align: top;
+  }
+  .tbl tbody tr:last-child td { border-bottom: none; }
+  .tbl tbody tr:hover td { background: rgba(255,255,255,0.03); }
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    margin-top: 10px;
+  }
+  .highlight.orange {
+    background: rgba(255,107,53,0.05);
+    border-color: rgba(255,107,53,0.2);
+    border-left-color: var(--u2);
+  }
+  .highlight.purple {
+    background: rgba(167,139,250,0.05);
+    border-color: rgba(167,139,250,0.2);
+    border-left-color: var(--u3);
+  }
+  .highlight.gold {
+    background: rgba(245,166,35,0.05);
+    border-color: rgba(245,166,35,0.2);
+    border-left-color: var(--accent4);
+  }
+  .highlight.green {
+    background: rgba(127,255,107,0.05);
+    border-color: rgba(127,255,107,0.2);
+    border-left-color: var(--accent3);
+  }
+  /* BADGE INLINE */
+  .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+  }
+  .badge.blue { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .badge.orange { background: rgba(255,107,53,0.15); color: var(--u2); }
+  .badge.purple { background: rgba(167,139,250,0.15); color: var(--u3); }
+  .badge.green { background: rgba(127,255,107,0.15); color: var(--accent3); }
+  .badge.gold { background: rgba(245,166,35,0.15); color: var(--accent4); }
+  /* SEPARATOR */
+  .sep { height: 1px; background: var(--border); margin: 22px 0; }
+  /* SPAN FULL */
+  .span-full { grid-column: 1 / -1; }
+  /* QUICK FACTS */
+  .qf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .qf {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: center;
+  }
+  .qf .val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--accent4);
+  }
+  .qf .label { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+  /* SCROLL TARGET */
+  #unit1, #unit2, #unit3 { scroll-margin-top: 120px; }
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .container { padding: 20px; }
+    .banner { padding: 18px 20px; flex-direction: column; gap: 10px; }
+    .unit-nav { padding: 12px 20px; }
+    .grid, .grid-wide, .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="banner-left">
+    <h1>⚡ PLUMBING ENGINEERING — VIVA CHEAT SHEET</h1>
+    <p>Units 1, 2 &amp; 3 · All definitions, codes, fixtures, pipes, valves, solar — everything in one place</p>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input id="globalSearch" type="text" placeholder="Search anything…" autocomplete="off" />
+    <span class="search-count" id="searchCount"></span>
+  </div>
+</header>
+
+<nav class="unit-nav">
+  <button class="unit-btn u1-btn" onclick="document.getElementById('unit1').scrollIntoView({behavior:'smooth'})">Unit 1 · Intro &amp; Codes</button>
+  <button class="unit-btn u2-btn" onclick="document.getElementById('unit2').scrollIntoView({behavior:'smooth'})">Unit 2 · Terminology &amp; Fixtures</button>
+  <button class="unit-btn u3-btn" onclick="document.getElementById('unit3').scrollIntoView({behavior:'smooth'})">Unit 3 · Water Supply &amp; Solar</button>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 1
+═══════════════════════════════════════════════ -->
+<div id="unit1">
+  <div class="unit-header u1">
+    <span class="unit-badge">Unit 1</span>
+    <span class="unit-title">Introduction to Plumbing Engineering &amp; Codes</span>
+    <span class="hrs">6 HRS</span>
+  </div>
+
+  <!-- Core Definitions -->
+  <div class="grid">
+    <div class="card u1">
+      <h3>🔧 Core Definitions</h3>
+      <div class="def-list">
+        <div class="def-item">
+          <span class="def-term">Plumbing</span>
+          <span class="def-val">Art &amp; technique of installing pipes, fixtures &amp; apparatus in buildings for supply &amp; removal of liquids. (NPC Sec 217.6)</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">Plumbing System</span>
+          <span class="def-val">All potable water supply/distribution pipes, fixtures, traps, sanitary &amp; storm drainage, vent pipes, roof drains, leaders, building drains &amp; sewers. (NPC Sec 217.12)</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">Plumber</span>
+          <span class="def-val">Person who installs pipes, fixtures &amp; apparatus for water supply and removal of liquid/waterborne wastes</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">Plumbing Engineering</span>
+          <span class="def-val">Branch of engineering dealing with design, installation &amp; maintenance of water supply, drainage, and sanitation systems in buildings</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card u1">
+      <h3>👷 3 Categories of Plumbers</h3>
+      <div class="def-list">
+        <div class="def-item">
+          <span class="def-term">1. Apprentice</span>
+          <span class="def-val">Beginner — serves 3 to 5 years as helper to journeyman</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">2. Journeyman</span>
+          <span class="def-val">Served apprenticeship; competent to install &amp; repair plumbing</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">3. Master Plumber</span>
+          <span class="def-val">Technically &amp; legally qualified; passed PRC exams; has certificate of registration &amp; current license (R.A. 1378 / NPC Sec 214.5)</span>
+        </div>
+      </div>
+      <div class="highlight">📌 R.A. 1378 = "Plumbing Law of the Philippines" (June 18, 1955)</div>
+    </div>
+
+    <div class="card u1">
+      <h3>🏗️ Roles in a Project</h3>
+      <ul class="list">
+        <li><strong>Architect</strong> — Designs building layout; coordinates space for plumbing shafts, pump rooms, tank rooms</li>
+        <li><strong>Structural Consultant</strong> — Parameters: sunken toilets, column/beam locations, ledge walls</li>
+        <li><strong>Plumbing Consultant</strong> — Designs the complete plumbing system; ensures code compliance</li>
+        <li><strong>Plumbing Contractor</strong> — Executes installation per approved design</li>
+        <li><strong>Plumber</strong> — Skilled artisan performing actual installation work</li>
+      </ul>
+    </div>
+
+    <div class="card u1">
+      <h3>💧 Plumbing System — 3 Subsystems</h3>
+      <div class="def-list">
+        <div class="def-item">
+          <span class="def-term">1. Water Supply</span>
+          <span class="def-val">Carries water from source → building → points of use</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">2. Fixtures</span>
+          <span class="def-val">Receptacles that receive water and allow occupants to use it</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">3. Drainage</span>
+          <span class="def-val">Piping network conveying wastes/fecal matter &amp; rainwater to disposal/treatment</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Codes & Standards -->
+  <div class="grid">
+    <div class="card u1">
+      <h3>📋 Codes &amp; Standards</h3>
+      <div class="def-list">
+        <div class="def-item">
+          <span class="def-term">NBC</span>
+          <span class="def-val">National Building Code — India's primary building regulation document</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">UIPCI</span>
+          <span class="def-val">Uniform Indian Plumbing Code of India — technical standard for plumbing installations</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">AHJ</span>
+          <span class="def-val">Authority Having Jurisdiction — the official body that enforces code compliance (municipal corporation, etc.)</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">CPCB</span>
+          <span class="def-val">Central Pollution Control Board — sets water quality norms (acceptable limits of impurities)</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">IS Standards</span>
+          <span class="def-val">Indian Standards — BIS codes covering pipes, fixtures, water quality, etc.</span>
+        </div>
+        <div class="def-item">
+          <span class="def-term">NPC 1999</span>
+          <span class="def-val">National Plumbing Code of Philippines 1999 — approved Dec 21, 1999 by Pres. Estrada under R.A. 1378</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card u1">
+      <h3>✅ Approvals &amp; Administration</h3>
+      <ul class="list">
+        <li><strong>Approvals:</strong> From AHJ before starting work; drawings must be stamped by licensed plumber</li>
+        <li><strong>Testing &amp; Labelling:</strong> All fixtures must bear manufacturer name, batch no, ISI mark (vitreous china: water absorption &lt;0.5%)</li>
+        <li><strong>Minimum Standards:</strong> Each family dwelling → at least 1 WC, 1 kitchen sink, 1 lavatory, 1 bathtub or shower</li>
+        <li><strong>Local Laws:</strong> Municipal corporation regulations supplement national codes</li>
+        <li><strong>Workmanship:</strong> Joints must be gas-tight and water-tight; systems must be tested after installation</li>
+      </ul>
+    </div>
+
+    <div class="card u1">
+      <h3>🚿 Space Requirements</h3>
+      <ul class="list">
+        <li><strong>Plumbing Shaft:</strong> Vertical space for soil stacks, waste stacks, vent stacks — must be accessible</li>
+        <li><strong>Water Tank Room:</strong> Adequate space for overhead/underground storage tanks + pumps</li>
+        <li><strong>Pump Room:</strong> For booster/pressure pumps; must be ventilated &amp; accessible</li>
+        <li><strong>Sanitary Facilities:</strong> Minimum numbers per occupancy type per NBC</li>
+        <li><strong>Sunken Toilet:</strong> Structural provision for WC drainage when floor level is depressed</li>
+        <li><strong>Ledge Walls:</strong> Structural wall projections used to run concealed piping</li>
+      </ul>
+    </div>
+
+    <div class="card u1">
+      <h3>📌 22 Basic Principles of NPC</h3>
+      <ul class="list" style="column-count:2; column-gap:16px;">
+        <li>Pure &amp; wholesome water supply — no backflow/back-siphonage</li>
+        <li>Adequate volume &amp; pressure — no undue noise</li>
+        <li>Minimum water use consistent with performance</li>
+        <li>Safe water heater/storage — no explosion risk</li>
+        <li>Connect to public sewer if abutting street with sewer</li>
+        <li>Each family unit: 1 WC + 1 sink + 1 lavatory + 1 bathtub/shower</li>
+        <li>Fixtures: smooth non-absorbent, ventilated enclosures</li>
+        <li>Drainage: no fouling/clogging; adequate cleanouts</li>
+        <li>Durable NAMPAP-approved materials</li>
+        <li>Each fixture connected to drainage = water-sealed trap</li>
+        <li>Drainage: adequate air circulation, no siphonage</li>
+        <li>Vent terminals to outer air — prevent foul air return</li>
+        <li>Test systems for leaks</li>
+        <li>No harmful substances in drainage</li>
+        <li>Protect against backflow contamination of food/water</li>
+        <li>WC not in unlighted/unventilated room</li>
+        <li>If no sewer: approved septic tank</li>
+        <li>Protection against backflow of sewage</li>
+        <li>Maintained by Registered Master Plumbers</li>
+        <li>Fixtures properly spaced for accessibility</li>
+        <li>Structural integrity preserved</li>
+        <li>Sewage treated before discharge to waterways</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Water Quality -->
+  <div class="grid">
+    <div class="card u1">
+      <h3>💧 Water Quality — Problems &amp; Corrections</h3>
+      <div class="tbl-wrap"><table class="tbl" data-sortable>
+        <thead><tr><th>Problem<span class="sort-icon"></span></th><th>Cause<span class="sort-icon"></span></th><th>Effect<span class="sort-icon"></span></th><th>Correction<span class="sort-icon"></span></th></tr></thead>
+        <tbody>
+        <tr><td>Acidity</td><td>CO₂; decaying vegetation</td><td>Pipe corrosion/rusting</td><td>Pass through crushed marble/limestone OR sodium silicate</td></tr>
+        <tr><td>Hardness</td><td>Mg &amp; Ca presence</td><td>Pipe clogging; poor laundering</td><td>Zeolite water softeners</td></tr>
+        <tr><td>Turbidity</td><td>Silt/suspended matter</td><td>Discoloration, bad taste</td><td>Filtration</td></tr>
+        <tr><td>Color</td><td>Iron &amp; Manganese</td><td>Fixture &amp; laundry staining</td><td>Manganese zeolite filter</td></tr>
+        <tr><td>Pollution</td><td>Organic/sewage contamination</td><td>Disease</td><td>Chlorination</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card u1">
+      <h3>🔬 Water Purification Methods</h3>
+      <ul class="list">
+        <li><strong>1. Sedimentation</strong> — Suspended solids settle by gravity</li>
+        <li><strong>2. Filtration</strong> — Passage through porous medium (sand filter, depth 600mm, gravel 300mm)</li>
+        <li><strong>3. Coagulation-Flocculation</strong> — Alum (aluminum sulfate) added; small particles combine into larger flocs</li>
+        <li><strong>4. Aeration</strong> — Water sprayed into air to release trapped gases; improves taste &amp; odor</li>
+        <li><strong>5. Distillation</strong> — Evaporation &amp; condensation; removes dissolved solids</li>
+        <li><strong>6. Disinfection/Chlorination</strong> — Most important; kills coliform bacteria &amp; pathogens</li>
+      </ul>
+      <div class="highlight">Surface water treatment sequence (MCWD): Aeration → Coagulation-Flocculation → Sedimentation → Sand Filtration → Chlorination → Storage → Distribution</div>
+    </div>
+
+    <div class="card u1">
+      <h3>🌊 Water Types</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term">Gray Water</span><span class="def-val">From lavatories, sinks, laundry, showers — minor pollutants</span></div>
+        <div class="def-item"><span class="def-term">Black Water</span><span class="def-val">From WC &amp; urinals — fecal matter, major pollutants</span></div>
+        <div class="def-item"><span class="def-term">Storm Water</span><span class="def-val">Rainwater drained from roof gutters &amp; downspouts</span></div>
+        <div class="def-item"><span class="def-term">Purified</span><span class="def-val">Water where pollutants removed/rendered harmless</span></div>
+        <div class="def-item"><span class="def-term">Polluted</span><span class="def-val">Contains impurities making it unsuitable for intended use</span></div>
+        <div class="def-item"><span class="def-term">Potable</span><span class="def-val">Safe for human consumption; meets all purity standards</span></div>
+      </div>
+    </div>
+
+    <div class="card u1">
+      <h3>🏭 Alternate Water Sources</h3>
+      <ul class="list">
+        <li><strong>Surface water:</strong> Rivers, lakes, dams — requires full treatment process</li>
+        <li><strong>Groundwater:</strong> Wells, boreholes — naturally filtered; only chlorination needed</li>
+        <li><strong>Rainwater harvesting:</strong> Collected from roofs; stored in tanks; requires filtration</li>
+        <li><strong>Recycled/Reclaimed:</strong> Treated wastewater reused for flushing, irrigation (not potable)</li>
+        <li><strong>Desalination:</strong> Seawater converted via reverse osmosis</li>
+      </ul>
+      <div class="highlight">Water Cycle: Source → Public Distribution → Plumbing Fixtures → Waste Drainage → Sewage Treatment → Point of Disposal → Back to nature</div>
+    </div>
+  </div>
+
+  <!-- History Timeline -->
+  <div class="grid">
+    <div class="card u1 span-full">
+      <h3>📅 Brief History of Plumbing (Philippines / NPC)</h3>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+        <div style="text-align:center; background:var(--surface2); padding:10px 14px; border-radius:8px; min-width:100px;">
+          <div style="font-family:'Syne',sans-serif; font-weight:800; color:var(--accent); font-size:1rem;">1902</div>
+          <div style="font-size:0.72rem; color:var(--muted); margin-top:4px;">Plumbing Trade recognized in Manila; Master Plumber John F. Haas = first Chief of Division</div>
+        </div>
+        <div style="text-align:center; background:var(--surface2); padding:10px 14px; border-radius:8px; min-width:100px;">
+          <div style="font-family:'Syne',sans-serif; font-weight:800; color:var(--accent); font-size:1rem;">1935</div>
+          <div style="font-size:0.72rem; color:var(--muted); margin-top:4px;">NAMPAP (National Master Plumbers Assoc.) formally organized</div>
+        </div>
+        <div style="text-align:center; background:var(--surface2); padding:10px 14px; border-radius:8px; min-width:100px;">
+          <div style="font-family:'Syne',sans-serif; font-weight:800; color:var(--accent); font-size:1rem;">1955</div>
+          <div style="font-size:0.72rem; color:var(--muted); margin-top:4px;">R.A. 1378 "Plumbing Law of Philippines" — signed by Pres. Magsaysay, June 18</div>
+        </div>
+        <div style="text-align:center; background:var(--surface2); padding:10px 14px; border-radius:8px; min-width:100px;">
+          <div style="font-family:'Syne',sans-serif; font-weight:800; color:var(--accent); font-size:1rem;">1959</div>
+          <div style="font-size:0.72rem; color:var(--muted); margin-top:4px;">National Plumbing Code of Philippines promulgated by NAMPAP (Jan 28)</div>
+        </div>
+        <div style="text-align:center; background:var(--surface2); padding:10px 14px; border-radius:8px; min-width:100px;">
+          <div style="font-family:'Syne',sans-serif; font-weight:800; color:var(--accent); font-size:1rem;">1972</div>
+          <div style="font-size:0.72rem; color:var(--muted); margin-top:4px;">R.A. 6541 — Building Code of Philippines passed; NPC 1959 as referral code</div>
+        </div>
+        <div style="text-align:center; background:var(--surface2); padding:10px 14px; border-radius:8px; min-width:100px;">
+          <div style="font-family:'Syne',sans-serif; font-weight:800; color:var(--accent); font-size:1rem;">1999</div>
+          <div style="font-size:0.72rem; color:var(--muted); margin-top:4px;">Revised NPC adopted by PRC; approved by Pres. Estrada Dec 21, 1999</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 2
+═══════════════════════════════════════════════ -->
+<div id="unit2">
+  <div class="unit-header u2">
+    <span class="unit-badge">Unit 2</span>
+    <span class="unit-title">Plumbing Terminology, Fixtures &amp; Fixture Fittings</span>
+    <span class="hrs">6 HRS</span>
+  </div>
+
+  <div class="grid">
+    <div class="card u2">
+      <h3>📖 Key Terminology</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term orange">Fixture</span><span class="def-val">Receptacle attached to plumbing system (other than trap) where water/waste is collected for discharge</span></div>
+        <div class="def-item"><span class="def-term orange">DFU</span><span class="def-val">Drainage Fixture Unit — measure of drainage load contributed by a fixture</span></div>
+        <div class="def-item"><span class="def-term orange">WSFU</span><span class="def-val">Water Supply Fixture Unit — measure of water demand load by a fixture</span></div>
+        <div class="def-item"><span class="def-term orange">Trap</span><span class="def-val">Fitting providing liquid seal (2"–4") preventing backflow of foul air without impeding waste flow</span></div>
+        <div class="def-item"><span class="def-term orange">WEP</span><span class="def-val">Water Efficient Products — rating system for water-conserving fixtures</span></div>
+        <div class="def-item"><span class="def-term orange">Strainer</span><span class="def-val">Screen in drain opening preventing entry of solids into drain</span></div>
+        <div class="def-item"><span class="def-term orange">Floor Drain</span><span class="def-val">Drain at floor level; trap dia = 51mm, DFU = 2</span></div>
+        <div class="def-item"><span class="def-term orange">Floor Slope</span><span class="def-val">Minimum 2% slope toward floor drain</span></div>
+      </div>
+    </div>
+
+    <div class="card u2">
+      <h3>🚽 Water Closet — By Design (4 types)</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term orange">Siphon Washdown</span><span class="def-val">Least expensive, noisiest, small standing water, susceptible to fouling — widely used where cost matters</span></div>
+        <div class="def-item"><span class="def-term orange">Siphon Jet</span><span class="def-val">Jet submerged → operation muffled; large standing water → no fouling; mechanically efficient but expensive</span></div>
+        <div class="def-item"><span class="def-term orange">Siphon Vortex</span><span class="def-val">Water enters diagonal rim holes → swirling vortex; MOST QUIET, MOST EFFICIENT, MOST SANITARY</span></div>
+        <div class="def-item"><span class="def-term orange">Reverse Trap</span><span class="def-val">Trapway at rear (no front bulge); large water area; quieter than siphon washdown</span></div>
+      </div>
+    </div>
+
+    <div class="card u2">
+      <h3>🚽 Water Closet — By Make (4 types)</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term orange">One-Piece</span><span class="def-val">Bowl + flush tank molded as single unit; used with bidet</span></div>
+        <div class="def-item"><span class="def-term orange">Close Coupled</span><span class="def-val">Separate flush tank attached directly to bowl; two-piece model</span></div>
+        <div class="def-item"><span class="def-term orange">Pail Flush</span><span class="def-val">Bowl only, no tank; water from pail; used where running water unavailable</span></div>
+        <div class="def-item"><span class="def-term orange">Squat Bowl</span><span class="def-val">"Eastern type" — user squats, not sits; common in Asia</span></div>
+      </div>
+    </div>
+
+    <div class="card u2">
+      <h3>🚽 WC — By Flushing Mechanism</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term orange">Flush Tank</span><span class="def-val">Holds 5–6 gallons; gravity-fed; lower pressure needed</span></div>
+        <div class="def-item"><span class="def-term orange">Flush Valve (Flushometer)</span><span class="def-val">Direct water pressure, no tank needed; requires 10–20 psi flow pressure</span></div>
+      </div>
+      <div class="sep"></div>
+      <h3>🚽 WC — By Shape &amp; Installation</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term orange">Round Front</span><span class="def-val">Limited space installation</span></div>
+        <div class="def-item"><span class="def-term orange">Elongated</span><span class="def-val">More comfortable; larger space required</span></div>
+        <div class="def-item"><span class="def-term orange">Free Standing</span><span class="def-val">Floor mounted — most common</span></div>
+        <div class="def-item"><span class="def-term orange">Wall Hung</span><span class="def-val">Wall mounted — easy floor cleaning</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WC Critical Numbers -->
+  <div class="grid">
+    <div class="card u2">
+      <h3>📐 WC Critical Numbers</h3>
+      <div class="qf-grid">
+        <div class="qf"><div class="val">4 DFU</div><div class="label">WC Private (Trap: 76mm)</div></div>
+        <div class="qf"><div class="val">6 DFU</div><div class="label">WC Public (Trap: 76mm)</div></div>
+        <div class="qf"><div class="val">3 WSFU</div><div class="label">WC Flush Tank Private (12mm)</div></div>
+        <div class="qf"><div class="val">5 WSFU</div><div class="label">WC Flush Tank Public</div></div>
+        <div class="qf"><div class="val">6 WSFU</div><div class="label">Flush Valve Private (25mm)</div></div>
+        <div class="qf"><div class="val">10 WSFU</div><div class="label">Flush Valve Public</div></div>
+        <div class="qf"><div class="val">51 mm</div><div class="label">Min. Vent Size for WC</div></div>
+        <div class="qf"><div class="val">4" outlet</div><div class="label">WC waste pipe size</div></div>
+      </div>
+      <div class="highlight orange">⚠️ Use 6 DFU (not 4) when computing septic tank size</div>
+    </div>
+
+    <div class="card u2">
+      <h3>🪣 Lavatory (Wash Basin)</h3>
+      <ul class="list orange">
+        <li><strong>Definition:</strong> Fixture for washing hands/face (also = wash basin)</li>
+        <li><strong>Types:</strong> Wall Hung, Pedestal, Counter Type (Over/Under counter), One-Piece</li>
+        <li><strong>Materials:</strong> Vitreous China, Enameled Cast Iron, Stainless Steel, Plastic</li>
+        <li><strong>Faucets:</strong> Center Set, Wide Spread</li>
+        <li><strong>Trap dia:</strong> 38mm | Single = 1 DFU | In sets = 2 DFU</li>
+        <li><strong>Water supply:</strong> 12mm (½") | Private = 1 WSFU | Public = 2 WSFU</li>
+        <li><strong>Min. Vent:</strong> 32mm Φ</li>
+      </ul>
+    </div>
+
+    <div class="card u2">
+      <h3>🛁 Bathtub</h3>
+      <ul class="list orange">
+        <li>Fixed installation designed for one person; left or right outlet</li>
+        <li><strong>Min. Vent:</strong> 38mm Φ (1½")</li>
+        <li><strong>Trap dia:</strong> 38mm | DFU = 2</li>
+        <li><strong>Supply:</strong> 12mm | WSFU = 2 private / 4 public</li>
+        <li><strong>Whirlpool extra requirements:</strong> Removable access panel; pump above crown weir; self-draining circulation piping</li>
+      </ul>
+      <div class="sep"></div>
+      <h3>🚿 Shower Bath</h3>
+      <ul class="list orange">
+        <li>Apparatus for spraying water on body, usually from above</li>
+        <li><strong>Trap dia:</strong> 51mm | DFU = 2</li>
+        <li><strong>Supply:</strong> 12mm | WSFU = 2 private / 4 public (per head)</li>
+        <li><strong>Min. Vent:</strong> 38mm Φ</li>
+        <li><strong>Shower receptor:</strong> Dam/curb 51–228mm depth; min 25.4mm lower than outside floor</li>
+      </ul>
+    </div>
+
+    <div class="card u2">
+      <h3>🚽 Bidet (Sitz Bath)</h3>
+      <ul class="list orange">
+        <li>Fixture for washing genitals/perineal area</li>
+        <li>Clearances same as water closet</li>
+        <li><strong>Trap dia:</strong> 38mm | DFU = 2</li>
+        <li><strong>Supply:</strong> 12mm | WSFU = 2 private / 4 public</li>
+      </ul>
+      <div class="sep"></div>
+      <h3>🚰 Urinal Types (4)</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term orange">Wall Hung</span><span class="def-val">51mm trap | 6 DFU | 19mm supply | 5 WSFU</span></div>
+        <div class="def-item"><span class="def-term orange">Pedestal</span><span class="def-val">Full height floor-standing; 51mm trap | 6 DFU</span></div>
+        <div class="def-item"><span class="def-term orange">Stall</span><span class="def-val">Open compartment style; 51mm trap | 6 DFU | 5 WSFU</span></div>
+        <div class="def-item"><span class="def-term orange">Trough</span><span class="def-val">Long communal; 1200-1800mm length; 51mm DFU trap arm = 3 DFU</span></div>
+      </div>
+      <div class="highlight orange">Min. Vent for Urinals = 38mm Φ | Spacing between urinals = 600mm c/c</div>
+    </div>
+  </div>
+
+  <!-- Kitchen Sinks & Other -->
+  <div class="grid">
+    <div class="card u2">
+      <h3>🍳 Kitchen Sinks</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term orange">Types</span><span class="def-val">Single Bowl/Single Drain; Double Bowl/Single Drain; Double Bowl/Double Drain; Triple Bowl; Corner Sink</span></div>
+        <div class="def-item"><span class="def-term orange">Res. Sink</span><span class="def-val">Trap 38mm | DFU 2 | Min waste pipe 51mm</span></div>
+        <div class="def-item"><span class="def-term orange">Bar Sink Private</span><span class="def-val">Trap 38mm | DFU 1 | Min waste 38mm</span></div>
+        <div class="def-item"><span class="def-term orange">Bar Sink Commercial</span><span class="def-val">Trap 38mm | DFU 2 | Min waste 51mm</span></div>
+        <div class="def-item"><span class="def-term orange">Service Sink (Slop)</span><span class="def-val">Trap 51mm | DFU 3</span></div>
+        <div class="def-item"><span class="def-term orange">Clinic Sink</span><span class="def-val">Flushing rim; Trap 76mm | DFU 6</span></div>
+      </div>
+    </div>
+
+    <div class="card u2">
+      <h3>🚰 Other Fixtures</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term orange">Drinking Fountain</span><span class="def-val">Shallow basin + water jet; Trap 31mm | DFU 1 | Supply 12mm | Min Vent 32mm</span></div>
+        <div class="def-item"><span class="def-term orange">Laundry Tub</span><span class="def-val">Deep wide sink for washing clothes (= Laundry Tray/Set Tub); Trap 38mm | DFU 2 | Supply 12mm</span></div>
+        <div class="def-item"><span class="def-term orange">Slop Sink</span><span class="def-val">Deep low sink for janitors; Trap 51mm | DFU 3 | Supply 12mm</span></div>
+        <div class="def-item"><span class="def-term orange">Scrub Sink</span><span class="def-val">Hospital operating room; knee/wrist/pedal controlled hot &amp; cold supply</span></div>
+        <div class="def-item"><span class="def-term orange">Floor Drain</span><span class="def-val">Trap 51mm | DFU 2</span></div>
+        <div class="def-item"><span class="def-term orange">Hose Bibb</span><span class="def-val">Supply 12mm | WSFU 3 private / 5 public</span></div>
+      </div>
+    </div>
+
+    <div class="card u2">
+      <h3>🏢 Plumbing Unit (NPC Sec 217.13)</h3>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">Minimum standard quantities that constitute 1 plumbing unit:</p>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term orange">1</span><span class="def-val">Water Meter</span></div>
+        <div class="def-item"><span class="def-term orange">1</span><span class="def-val">Water Closet</span></div>
+        <div class="def-item"><span class="def-term orange">1</span><span class="def-val">Lavatory</span></div>
+        <div class="def-item"><span class="def-term orange">1</span><span class="def-val">Shower head + drain (or bathtub)</span></div>
+        <div class="def-item"><span class="def-term orange">1</span><span class="def-val">Kitchen Sink</span></div>
+        <div class="def-item"><span class="def-term orange">1</span><span class="def-val">Laundry Tray</span></div>
+        <div class="def-item"><span class="def-term orange">3</span><span class="def-val">Floor Drains</span></div>
+        <div class="def-item"><span class="def-term orange">4</span><span class="def-val">Faucets / Hose Bibbs</span></div>
+      </div>
+      <div class="highlight orange">TOTAL = <strong>13 fixtures &amp; fittings</strong> = 1 Plumbing Unit</div>
+    </div>
+
+    <div class="card u2">
+      <h3>🔧 Fixture Quality Requirements</h3>
+      <ul class="list orange">
+        <li><strong>Dense</strong> — No porosity</li>
+        <li><strong>Durable</strong> — Long service life</li>
+        <li><strong>Non-absorbent</strong> — Water absorption &lt;0.5% (vitreous china)</li>
+        <li><strong>Smooth Impervious Surface</strong> — Easy to clean</li>
+        <li><strong>Free from concealed fouling surfaces</strong></li>
+        <li>Minimum thickness at any point: <strong>6mm</strong></li>
+        <li>Inspect from 60cm distance — no polishing marks, bubbles, waves, warpage, crazing</li>
+      </ul>
+      <div class="sep"></div>
+      <h3>🚿 Bathroom Accessories</h3>
+      <ul class="list orange">
+        <li>Soap holder, Paper holder, Toothbrush &amp; tumbler holder, Towel bar/holder, Seat cover</li>
+        <li>Tiles in T&amp;B: 200mm × 200mm ceramic (standard)</li>
+        <li>Ventilation: Ceiling mount exhaust fan duct type OR thermal exhaust fan</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Prohibited & Water Conservation -->
+  <div class="grid">
+    <div class="card u2">
+      <h3>💧 Water Conserving Fixtures</h3>
+      <ul class="list orange">
+        <li><strong>Dual-flush WC:</strong> 3L/flush (liquid) and 6L/flush (solid)</li>
+        <li><strong>Low-flow faucets:</strong> Aerators to reduce flow rate</li>
+        <li><strong>Self-closing taps:</strong> Close automatically after fixed quantity dispensed; force &lt;70N to operate</li>
+        <li><strong>Sensor taps:</strong> Infrared detection, minimum 5 seconds presence before activation</li>
+        <li><strong>WEP rating system:</strong> Rates efficiency of water-conserving products</li>
+        <li><strong>AVB (Atmospheric Vacuum Breaker):</strong> Prevents back-siphonage in flush valve systems; installed min 150mm above highest downstream use; low hazard only; no shutoff valve downstream</li>
+      </ul>
+    </div>
+
+    <div class="card u2">
+      <h3>🚫 Prohibited Fixtures &amp; Connections</h3>
+      <ul class="list orange">
+        <li>Fixtures with concealed fouling surfaces</li>
+        <li>Double-trap arrangements (creates air pocket)</li>
+        <li>Bell traps, S-traps (susceptible to self-siphonage)</li>
+        <li>Crown-vented traps</li>
+        <li>Fixtures that cannot be cleaned and maintained</li>
+      </ul>
+      <div class="highlight orange">Indirect waste connections required for: Evaporative coolers, Air washers, Air conditioners, Refrigerators, Food storage, Dishwashing sinks in food prep</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     UNIT 3
+═══════════════════════════════════════════════ -->
+<div id="unit3">
+  <div class="unit-header u3">
+    <span class="unit-badge">Unit 3</span>
+    <span class="unit-title">Water Supply &amp; Solar Hot Water</span>
+    <span class="hrs">8 HRS</span>
+  </div>
+
+  <!-- Pipe Types -->
+  <div class="grid">
+    <div class="card u3">
+      <h3>🔩 Pipe Types — Overview</h3>
+      <div class="tbl-wrap"><table class="tbl" data-sortable>
+        <thead><tr><th>Material<span class="sort-icon"></span></th><th>Key Use<span class="sort-icon"></span></th><th>Notes<span class="sort-icon"></span></th></tr></thead>
+        <tbody>
+        <tr><td><span class="badge purple">GI</span> Galv. Iron</td><td>Water supply &amp; distribution (small dia)</td><td>15–150mm; threaded joints; NOT underground; min 152mm above ground</td></tr>
+        <tr><td><span class="badge purple">SS</span> Stainless Steel</td><td>High-quality water supply</td><td>Corrosion resistant; hygienic; press-fit or welded</td></tr>
+        <tr><td><span class="badge purple">Cu</span> Copper</td><td>Water supply; hot water; medical gas</td><td>Types K (thick), L (medium), M (thin), DWV; soldered/brazed/compression</td></tr>
+        <tr><td><span class="badge purple">HDPE</span></td><td>Water mains, distribution</td><td>High density PE; density &gt;0.94g/ml; working up to 1.0 MPa; max temp 45°C</td></tr>
+        <tr><td><span class="badge purple">MDPE</span></td><td>Gas &amp; water distribution</td><td>Medium density; color coded (blue=water)</td></tr>
+        <tr><td><span class="badge purple">PVC</span></td><td>Cold water supply, drainage</td><td>Rigid; NOT for hot water; IS:4985</td></tr>
+        <tr><td><span class="badge purple">cPVC</span></td><td>Hot &amp; cold water supply</td><td>Chlorinated PVC; handles up to 90°C</td></tr>
+        <tr><td><span class="badge purple">uPVC</span></td><td>Drainage &amp; cold water</td><td>Unplasticized; rigid; IS:13592; colors: dark gray (drainage)</td></tr>
+        <tr><td><span class="badge purple">PEX</span></td><td>Radiant heating, hot/cold supply</td><td>Cross-linked PE; flexible; excellent for concealed work</td></tr>
+        <tr><td><span class="badge purple">Multilayer</span></td><td>Hot &amp; cold supply</td><td>Aluminum core + PE layers; low expansion; suitable for hot water</td></tr>
+        <tr><td><span class="badge purple">Composite</span></td><td>General supply</td><td>Multiple material layers; combines benefits of plastic &amp; metal</td></tr>
+        <tr><td><span class="badge purple">CI</span> Cast Iron</td><td>Water mains, drainage</td><td>80–1050mm dia; 3.66–6m lengths; spun cast; bituminous coated; IS:1536</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card u3">
+      <h3>🔗 Jointing Methods by Pipe Type</h3>
+      <div class="tbl-wrap"><table class="tbl" data-sortable>
+        <thead><tr><th>Pipe<span class="sort-icon"></span></th><th>Jointing Methods<span class="sort-icon"></span></th></tr></thead>
+        <tbody>
+        <tr><td>CI pipes</td><td>Push-on (gasket), Lead caulking (oakum + molten lead), Cement mortar (1:2), Flanged joint</td></tr>
+        <tr><td>GI pipes</td><td>Screwed &amp; socketed (threaded); PTFE tape on threads; tapered thread (60° angle)</td></tr>
+        <tr><td>Steel pipes</td><td>Flanged joint or welding (butt weld for straight runs)</td></tr>
+        <tr><td>PVC cold</td><td>Solvent cement joint (permanent); Rubber ring joint (flexible, &gt;63mm)</td></tr>
+        <tr><td>cPVC/PEX</td><td>Solvent cement; compression fittings; push-fit fittings</td></tr>
+        <tr><td>HDPE/MDPE</td><td>Butt fusion welding; electrofusion; compression fittings</td></tr>
+        <tr><td>Copper</td><td>Solder (capillary fitting); Brazed joint; Compression fitting; Push-fit</td></tr>
+        <tr><td>Concrete pipes</td><td>Spigot &amp; socket (flexible rubber ring or rigid cement); Collar joints; Flush joints</td></tr>
+        </tbody>
+      </table></div>
+      <div class="highlight purple">PVC solvent cement: Regular bodied (up to 50mm), Medium bodied (63–160mm), Heavy bodied (above 200mm). Setting time: 15–40°C = 1hr; 5–15°C = 2hrs; below 5°C = 4+hrs</div>
+    </div>
+  </div>
+
+  <!-- CI Pipe Classes -->
+  <div class="grid">
+    <div class="card u3">
+      <h3>🔩 CI Pipe Classification (by thickness)</h3>
+      <div class="tbl-wrap"><table class="tbl" data-sortable>
+        <thead><tr><th>Class<span class="sort-icon"></span></th><th>Thickness<span class="sort-icon"></span></th><th>Test Pressure<span class="sort-icon"></span></th></tr></thead>
+        <tbody>
+        <tr><td>LA</td><td>Base = 10/12(7+0.02DN)</td><td>1.2 MPa</td></tr>
+        <tr><td>A</td><td>LA + 10%</td><td>1.8 MPa</td></tr>
+        <tr><td>B</td><td>LA + 20%</td><td>2.4 MPa</td></tr>
+        <tr><td>C, D, E</td><td>LA + 30/40/50%</td><td>Special uses</td></tr>
+        </tbody>
+      </table></div>
+      <div class="highlight purple">Internal diameter is SAME regardless of class. Spun CI: diameter 80mm–1050mm, length 3.66m–6m</div>
+    </div>
+
+    <div class="card u3">
+      <h3>🔩 GI Pipe Fittings</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term purple">Elbow</span><span class="def-val">Connects two pipes of same diameter at 90° (or 45°)</span></div>
+        <div class="def-item"><span class="def-term purple">Tee</span><span class="def-val">Side outlet at 90° to run; for branch connections</span></div>
+        <div class="def-item"><span class="def-term purple">Reducer</span><span class="def-val">Connects two pipes of different diameters</span></div>
+        <div class="def-item"><span class="def-term purple">Union</span><span class="def-val">Three-piece coupling for future disassembly; always with stop valves</span></div>
+        <div class="def-item"><span class="def-term purple">Nipple</span><span class="def-val">Tubular fitting threaded both ends; under 30cm length</span></div>
+        <div class="def-item"><span class="def-term purple">Socket/Coupling</span><span class="def-val">Joins two pipes of same diameter in line</span></div>
+      </div>
+    </div>
+
+    <div class="card u3">
+      <h3>⚙️ Types of Valves</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term purple">Gate/Sluice</span><span class="def-val">Isolation valve; wedge gate; full-bore; NOT for throttling; Class I = 1.0 MPa (blue); Class II = 1.6 MPa (red)</span></div>
+        <div class="def-item"><span class="def-term purple">PRV</span><span class="def-val">Pressure Reducing Valve — reduces high inlet pressure to set lower outlet pressure</span></div>
+        <div class="def-item"><span class="def-term purple">NRV</span><span class="def-val">Non-Return Valve (Check valve) — allows flow one direction only; prevents backflow; disc/flap/spring types</span></div>
+        <div class="def-item"><span class="def-term purple">ARV</span><span class="def-val">Air Release Valve — releases trapped air from pipeline at high points</span></div>
+        <div class="def-item"><span class="def-term purple">Purge Valve</span><span class="def-val">Drain/blow-off valve at low points; empties pipeline for maintenance</span></div>
+        <div class="def-item"><span class="def-term purple">Ball Valve</span><span class="def-val">Quarter-turn; full-bore; excellent isolation; quick shut-off</span></div>
+        <div class="def-item"><span class="def-term purple">Butterfly Valve</span><span class="def-val">Quarter-turn; disc rotates; compact; large diameters; throttling use</span></div>
+        <div class="def-item"><span class="def-term purple">Globe Valve</span><span class="def-val">Throttling valve; S-shaped flow path; suitable for flow regulation</span></div>
+      </div>
+    </div>
+
+    <div class="card u3">
+      <h3>🛡️ Backflow Prevention &amp; Air Gap</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term purple">Backflow</span><span class="def-val">Reverse flow of non-potable water into potable supply — health hazard</span></div>
+        <div class="def-item"><span class="def-term purple">Back-siphonage</span><span class="def-val">Backflow due to negative pressure (vacuum) in supply pipe</span></div>
+        <div class="def-item"><span class="def-term purple">Cross Connection</span><span class="def-val">Physical link between potable &amp; non-potable water systems — must be eliminated</span></div>
+        <div class="def-item"><span class="def-term purple">Air Gap</span><span class="def-val">Unobstructed vertical distance between supply outlet and flood level rim; BEST protection; min 2× pipe dia or 25mm</span></div>
+        <div class="def-item"><span class="def-term purple">AVB</span><span class="def-val">Atmospheric Vacuum Breaker; min 150mm above highest use; low hazard only; no downstream shutoff valve</span></div>
+        <div class="def-item"><span class="def-term purple">RPZ</span><span class="def-val">Reduced Pressure Zone device; testable; for high hazard applications</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color Codes, Protection, Installation -->
+  <div class="grid">
+    <div class="card u3">
+      <h3>🎨 Pipe Color Codes &amp; Arrow Marking</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term purple">Blue</span><span class="def-val">Cold water / Potable water supply</span></div>
+        <div class="def-item"><span class="def-term purple">Red</span><span class="def-val">Hot water supply</span></div>
+        <div class="def-item"><span class="def-term purple">Green</span><span class="def-val">Chilled water / Return lines</span></div>
+        <div class="def-item"><span class="def-term purple">Yellow</span><span class="def-val">Gas supply</span></div>
+        <div class="def-item"><span class="def-term purple">Gray</span><span class="def-val">Drainage / Waste pipes (uPVC)</span></div>
+      </div>
+      <div class="highlight purple">Arrow marking must be on pipe showing direction of flow — mandatory for installation &amp; identification</div>
+    </div>
+
+    <div class="card u3">
+      <h3>🔒 Protection of Pipe</h3>
+      <ul class="list purple">
+        <li><strong>GI not underground:</strong> Keep min 152mm above finish ground level</li>
+        <li><strong>Vitrified clay:</strong> Min 300mm below finish ground</li>
+        <li><strong>Plastic pipes:</strong> UV protection required for outdoor exposure; not suitable for hot water/high temp</li>
+        <li><strong>Disinfection:</strong> New water supply pipes must be flushed &amp; disinfected with chlorine before commissioning</li>
+        <li><strong>Insulation:</strong> Insulate hot water pipes to prevent heat loss; cold water pipes in hot zones to prevent condensation</li>
+        <li><strong>Pipe supports:</strong> Horizontal CI/GI — max 3m apart; PVC horizontal: 0.9–1.2m; vertical PVC: 1.8m</li>
+      </ul>
+    </div>
+
+    <div class="card u3">
+      <h3>📊 WSFU Intro &amp; Min/Max Velocity</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term purple">WSFU</span><span class="def-val">Water Supply Fixture Unit — 1 WSFU ≈ 0.063 L/s for sizing purposes</span></div>
+        <div class="def-item"><span class="def-term purple">Min Velocity</span><span class="def-val">0.6–0.9 m/s — below this: sediment deposition</span></div>
+        <div class="def-item"><span class="def-term purple">Max Velocity</span><span class="def-val">2.4–3 m/s for steel; 1.5–2 m/s for PVC — above this: erosion, noise, water hammer</span></div>
+        <div class="def-item"><span class="def-term purple">Pressure</span><span class="def-val">Minimum at fixtures: 70–100 kPa (10–15 psi); Maximum: 550 kPa (80 psi) — PRV required above this</span></div>
+        <div class="def-item"><span class="def-term purple">Temperature</span><span class="def-val">Cold supply: &lt;25°C; Hot water delivery: 49–60°C; Scalding starts at 60°C</span></div>
+      </div>
+    </div>
+
+    <div class="card u3">
+      <h3>📐 Pipe Sizing (Sizing Calculations)</h3>
+      <ul class="list purple">
+        <li><strong>Demand Method:</strong> Convert all fixtures to WSFU → find flow rate from demand curve → size pipe for velocity</li>
+        <li><strong>Velocity method:</strong> Q = A × V; A = Q/V; Select pipe with nearest larger internal area</li>
+        <li><strong>Friction Loss:</strong> Use Hazen-Williams or Darcy-Weisbach equation</li>
+        <li><strong>Rule of thumb:</strong> Main supply to building sized for peak demand; branches sized for fixture groups</li>
+        <li><strong>Minimum pipe sizes:</strong> Lavatory = 12mm; WC (tank) = 12mm; WC (valve) = 25mm; Kitchen sink = 12mm</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Solar Hot Water -->
+  <div class="grid">
+    <div class="card u3" style="grid-column: 1 / -1;">
+      <h3>☀️ SOLAR HOT WATER SYSTEM — Complete Overview</h3>
+      <div class="grid grid-wide" style="margin-top:12px;">
+        <div>
+          <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;"><strong style="color:var(--u3);">Definition:</strong> A system that uses solar thermal energy to heat water for domestic, commercial, or industrial use.</p>
+
+          <p style="font-family:'Syne',sans-serif; font-size:0.8rem; font-weight:700; color:var(--u3); margin-bottom:8px;">SYSTEM COMPONENTS:</p>
+          <div class="def-list">
+            <div class="def-item"><span class="def-term purple">Solar Panels / Collectors</span><span class="def-val">Flat plate collectors or evacuated tube collectors; absorb solar radiation</span></div>
+            <div class="def-item"><span class="def-term purple">Hot Water Storage Tank</span><span class="def-val">Insulated tank storing heated water; sized for daily demand</span></div>
+            <div class="def-item"><span class="def-term purple">Heat Exchanger</span><span class="def-val">Transfers heat from collector fluid to potable water (indirect system)</span></div>
+            <div class="def-item"><span class="def-term purple">Electrical Backup</span><span class="def-val">Electric immersion heater for cloudy days / peak demand; backup ensures continuous hot water supply</span></div>
+            <div class="def-item"><span class="def-term purple">Safety Measures</span><span class="def-val">Temperature &amp; pressure relief valve (TPRV); expansion vessel; anti-scald device; vacuum breaker</span></div>
+            <div class="def-item"><span class="def-term purple">Auto Controls</span><span class="def-val">Differential controller compares collector &amp; tank temperature; activates pump when ΔT = 5–10°C; stops when ΔT &lt; 2°C</span></div>
+            <div class="def-item"><span class="def-term purple">Hot Water Supply System</span><span class="def-val">From storage tank → distribution mains → point of use; insulated pipes to minimize heat loss</span></div>
+            <div class="def-item"><span class="def-term purple">Hot Water Return System</span><span class="def-val">Circulation loop returns cooled water to tank for reheating; ensures hot water available instantly at taps; reduces wastage</span></div>
+          </div>
+        </div>
+
+        <div>
+          <p style="font-family:'Syne',sans-serif; font-size:0.8rem; font-weight:700; color:var(--u3); margin-bottom:8px;">INSULATING MATERIALS:</p>
+          <ul class="list purple" style="margin-bottom:14px;">
+            <li><strong>Glass wool / Mineral wool</strong> — Most common; low cost; good thermal resistance</li>
+            <li><strong>Polyurethane foam (PUF)</strong> — High efficiency insulation; rigid or spray-applied; used in pre-insulated pipes</li>
+            <li><strong>Expanded polystyrene (EPS)</strong> — Lightweight; moderate insulation</li>
+            <li><strong>Rockwool</strong> — Fire resistant; good for high-temperature applications</li>
+            <li><strong>Armaflex / Elastomeric foam</strong> — Flexible; used for pipe insulation; moisture resistant</li>
+          </ul>
+
+          <p style="font-family:'Syne',sans-serif; font-size:0.8rem; font-weight:700; color:var(--u3); margin-bottom:8px;">CONTROL VALVES:</p>
+          <ul class="list purple" style="margin-bottom:14px;">
+            <li><strong>Thermostatic Mixing Valve (TMV):</strong> Blends hot &amp; cold to safe delivery temp (43–49°C)</li>
+            <li><strong>Pressure Relief Valve:</strong> Releases if system pressure exceeds set limit</li>
+            <li><strong>Temperature Relief Valve:</strong> Opens if water exceeds 99°C</li>
+            <li><strong>Motorized valve:</strong> Electrically operated; controlled by differential controller</li>
+          </ul>
+
+          <p style="font-family:'Syne',sans-serif; font-size:0.8rem; font-weight:700; color:var(--u3); margin-bottom:8px;">HOT WATER TEMPERATURE:</p>
+          <div class="qf-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="qf"><div class="val" style="font-size:1rem;">49°C</div><div class="label">Min delivery temp (bacteria prevention)</div></div>
+            <div class="qf"><div class="val" style="font-size:1rem;">60°C</div><div class="label">Storage temp (kills Legionella)</div></div>
+            <div class="qf"><div class="val" style="font-size:1rem;">43°C</div><div class="label">Max safe use temp (scalding risk above this)</div></div>
+          </div>
+
+          <div class="highlight purple" style="margin-top:14px;">
+            <strong>Other Hot Water Generation Methods:</strong> Electric immersion heater | Gas water heater | Heat pump water heater | Instantaneous (tankless) heater | District/central heating | Waste heat recovery
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Min Plumbing Facilities Table -->
+  <div class="grid">
+    <div class="card u3 span-full">
+      <h3>📋 Table of Minimum Plumbing Facilities (NPC)</h3>
+      <div class="tbl-wrap"><table class="tbl" data-sortable>
+        <thead><tr><th>Occupancy Type<span class="sort-icon"></span></th><th>WC (M)<span class="sort-icon"></span></th><th>WC (F)<span class="sort-icon"></span></th><th>Urinal (M)<span class="sort-icon"></span></th><th>Lavatory<span class="sort-icon"></span></th><th>Kitchen Sink<span class="sort-icon"></span></th><th>Shower/Bath<span class="sort-icon"></span></th></tr></thead>
+        <tbody>
+        <tr><td>Residential (1-15 persons)</td><td>1</td><td>1</td><td>—</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>Offices (1-30 persons)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>—</td><td>—</td></tr>
+        <tr><td>Schools (per 30 students)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>—</td><td>—</td></tr>
+        <tr><td>Restaurants (per 50 seats)</td><td>1</td><td>1</td><td>1</td><td>1</td><td>per code</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <div class="highlight purple">NOTE: Minimum plumbing unit (1 dwelling) = 1 WC + 1 Lav + 1 Bath/Shower + 1 Kitchen sink = basic sanitation &amp; hygiene requirement</div>
+    </div>
+
+    <div class="card u3">
+      <h3>⚡ Installation &amp; Disinfection</h3>
+      <ul class="list purple">
+        <li><strong>New Pipe Disinfection:</strong> Flush with chlorine solution (50 ppm for 24h OR 200 ppm for 3h), then flush clean</li>
+        <li><strong>Horizontal pipes:</strong> Slope 2% min (2cm per meter) toward disposal point</li>
+        <li><strong>Pipe support:</strong> Max 3m horizontal; closer at joints</li>
+        <li><strong>Color coded pipes:</strong> Blue = cold; Red = hot; mandatory arrow markings showing direction of flow</li>
+        <li><strong>Cross connection control:</strong> Physical separation or approved backflow preventer at every potential cross-connection point</li>
+        <li><strong>Pressure testing:</strong> Field test = 1.5× max sustained operating pressure OR 1.5× max static pressure (whichever greater)</li>
+      </ul>
+    </div>
+
+    <div class="card u3">
+      <h3>🔧 Plumbing Tools (Quick Reference)</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term purple">Pipe Vice</span><span class="def-val">V-shaped jaws; holds pipe for threading/cutting; malleable iron frame</span></div>
+        <div class="def-item"><span class="def-term purple">Pipe Wrench</span><span class="def-val">Adjustable; teeth dig into soft pipe; two needed (one holds, one turns); sizes 8"–48"</span></div>
+        <div class="def-item"><span class="def-term purple">Pipe Die Set</span><span class="def-val">Cuts external taper threads (60° angle); sizes 6.35–50.8mm; finger tight + 1–2 turns with wrench</span></div>
+        <div class="def-item"><span class="def-term purple">Pipe Cutter</span><span class="def-val">Tighten → rotate → tighten → rotate until cut through; gives smooth cut</span></div>
+        <div class="def-item"><span class="def-term purple">Pipe Reamer</span><span class="def-val">Removes burrs from cut pipe interior; tapered edge</span></div>
+        <div class="def-item"><span class="def-term purple">Basin Wrench</span><span class="def-val">Spring-loaded jaw; pivoting head; for faucet nuts in tight spaces (10–27mm)</span></div>
+        <div class="def-item"><span class="def-term purple">Chain Pulley Block</span><span class="def-val">For laying big pipes; worm &amp; worm wheel; 0.5–10 MT capacity</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Fire Viva Q&A -->
+  <div class="unit-header" style="border-color: var(--accent4); margin-top: 48px;">
+    <span class="unit-badge" style="background:rgba(245,166,35,0.15); color:var(--accent4);">VIVA PREP</span>
+    <span class="unit-title">Top 30 Expected Viva Questions &amp; Answers</span>
+  </div>
+
+  <div class="grid">
+    <div class="card accent">
+      <h3>🎯 Unit 1 — Hot Questions</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term gold">Q1</span><span class="def-val"><strong>Define plumbing system</strong> → All potable water supply/distribution pipes, fixtures, traps, sanitary &amp; storm drainage, vent pipes, roof drains, leaders &amp; building drains (NPC Sec 217.12)</span></div>
+        <div class="def-item"><span class="def-term gold">Q2</span><span class="def-val"><strong>Who is a master plumber?</strong> → Technically &amp; legally qualified; passed PRC exams; has certificate of registration; current license; practices under R.A. 1378</span></div>
+        <div class="def-item"><span class="def-term gold">Q3</span><span class="def-val"><strong>What is CPCB?</strong> → Central Pollution Control Board — sets water quality norms &amp; acceptable limits of impurities in India</span></div>
+        <div class="def-item"><span class="def-term gold">Q4</span><span class="def-val"><strong>What is AHJ?</strong> → Authority Having Jurisdiction — official body enforcing code compliance</span></div>
+        <div class="def-item"><span class="def-term gold">Q5</span><span class="def-val"><strong>What is back-siphonage?</strong> → Reversal of flow due to negative pressure (vacuum) in supply line — contaminates potable water</span></div>
+        <div class="def-item"><span class="def-term gold">Q6</span><span class="def-val"><strong>What is the most effective backflow prevention?</strong> → Air gap — unobstructed vertical separation between supply outlet &amp; flood rim</span></div>
+        <div class="def-item"><span class="def-term gold">Q7</span><span class="def-val"><strong>5 water purification methods?</strong> → Sedimentation, Filtration, Coagulation-Flocculation, Aeration, Distillation, Disinfection/Chlorination</span></div>
+        <div class="def-item"><span class="def-term gold">Q8</span><span class="def-val"><strong>Gray water vs Black water?</strong> → Gray = sinks/showers (minor pollutants); Black = WC/urinals (fecal matter, major pollutants)</span></div>
+      </div>
+    </div>
+
+    <div class="card accent">
+      <h3>🎯 Unit 2 — Hot Questions</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term gold">Q9</span><span class="def-val"><strong>Most sanitary WC type?</strong> → Siphon Vortex — diagonal rim holes create swirling action; most quiet, efficient &amp; sanitary</span></div>
+        <div class="def-item"><span class="def-term gold">Q10</span><span class="def-val"><strong>DFU for WC (private)?</strong> → 4 DFU (trap 76mm). BUT use 6 DFU for septic tank sizing</span></div>
+        <div class="def-item"><span class="def-term gold">Q11</span><span class="def-val"><strong>What is WSFU?</strong> → Water Supply Fixture Unit — measure of water demand load; used for pipe sizing</span></div>
+        <div class="def-item"><span class="def-term gold">Q12</span><span class="def-val"><strong>Plumbing Unit total fixtures?</strong> → 13 (1 WC + 1 Lav + 1 Shower + 1 Kitchen sink + 1 Laundry tray + 3 FD + 4 hose bibbs + 1 water meter)</span></div>
+        <div class="def-item"><span class="def-term gold">Q13</span><span class="def-val"><strong>Flush valve vs Flush tank?</strong> → Flush valve = direct water pressure (10–20 psi), no tank; Flush tank = holds 5–6 gallons, gravity-fed</span></div>
+        <div class="def-item"><span class="def-term gold">Q14</span><span class="def-val"><strong>What is a trap?</strong> → Fitting providing water-seal (2"–4") preventing backflow of foul air/methane gas into occupied space</span></div>
+        <div class="def-item"><span class="def-term gold">Q15</span><span class="def-val"><strong>5 causes of trap seal loss?</strong> → 1) Siphonage 2) Back pressure 3) Evaporation 4) Capillary attraction 5) Wind effects</span></div>
+        <div class="def-item"><span class="def-term gold">Q16</span><span class="def-val"><strong>P-trap used where?</strong> → Lavatories, sinks, floor drains, scuppers | Drum trap → bathtubs &amp; bidets</span></div>
+      </div>
+    </div>
+
+    <div class="card accent">
+      <h3>🎯 Unit 3 — Hot Questions</h3>
+      <div class="def-list">
+        <div class="def-item"><span class="def-term gold">Q17</span><span class="def-val"><strong>cPVC vs uPVC?</strong> → cPVC = Chlorinated PVC; handles hot water up to 90°C. uPVC = Unplasticized; for cold water &amp; drainage only</span></div>
+        <div class="def-item"><span class="def-term gold">Q18</span><span class="def-val"><strong>PEX advantages?</strong> → Cross-linked PE; flexible; excellent for concealed/radiant installations; handles hot &amp; cold water; resists scale</span></div>
+        <div class="def-item"><span class="def-term gold">Q19</span><span class="def-val"><strong>What is PRV?</strong> → Pressure Reducing Valve — reduces high inlet pressure to safe, set lower outlet pressure</span></div>
+        <div class="def-item"><span class="def-term gold">Q20</span><span class="def-val"><strong>What is ARV?</strong> → Air Release Valve — automatically releases trapped air at high points in pipeline</span></div>
+        <div class="def-item"><span class="def-term gold">Q21</span><span class="def-val"><strong>Solar system components?</strong> → Collectors/panels, storage tank, heat exchanger, electrical backup, safety measures (TPRV), auto controls, supply &amp; return systems, insulating materials, control valves</span></div>
+        <div class="def-item"><span class="def-term gold">Q22</span><span class="def-val"><strong>Why hot water return system?</strong> → Ensures hot water instantly available at any tap; prevents water waste; reduces energy loss</span></div>
+        <div class="def-item"><span class="def-term gold">Q23</span><span class="def-val"><strong>Hot water storage temperature?</strong> → 60°C in storage (kills Legionella); delivered at 43–49°C via TMV (anti-scald)</span></div>
+        <div class="def-item"><span class="def-term gold">Q24</span><span class="def-val"><strong>Min/max velocity in water supply pipe?</strong> → Min ~0.6–0.9 m/s (prevent sedimentation); Max 2.4–3 m/s steel, 1.5–2 m/s PVC (prevent erosion &amp; noise)</span></div>
+        <div class="def-item"><span class="def-term gold">Q25</span><span class="def-val"><strong>Jointing method for PVC cold water?</strong> → Solvent cement joint (permanent cold weld) or rubber ring joint (for large dia, &gt;63mm, buried pipes)</span></div>
+        <div class="def-item"><span class="def-term gold">Q26</span><span class="def-val"><strong>CI pipe joints?</strong> → Push-on with gasket; Lead caulking (oakum + molten lead); Cement mortar (1:2); Flanged joint</span></div>
+        <div class="def-item"><span class="def-term gold">Q27</span><span class="def-val"><strong>Color codes for water pipes?</strong> → Blue = cold/potable; Red = hot water; Green = chilled/return; Yellow = gas; Gray = drainage</span></div>
+        <div class="def-item"><span class="def-term gold">Q28</span><span class="def-val"><strong>GI pipe not underground?</strong> → Must be kept min 152mm above finish ground level (corrosion risk)</span></div>
+        <div class="def-item"><span class="def-term gold">Q29</span><span class="def-val"><strong>Other hot water generation methods?</strong> → Electric immersion heater, Gas water heater, Heat pump water heater, Instantaneous (tankless) heater, District heating, Waste heat recovery</span></div>
+        <div class="def-item"><span class="def-term gold">Q30</span><span class="def-val"><strong>HDPE pipe max temperature?</strong> → 45°C for HD polyethylene; 38°C for low density. Above this: strength reduces &amp; working pressure must be derated</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center; padding: 40px 0 20px; color: var(--muted); font-size: 0.75rem; font-family: 'JetBrains Mono', monospace;">
+  PLUMBING ENGINEERING VIVA GUIDE · Units 1, 2 &amp; 3 · Sources: Elements of Plumbing, Plumbing &amp; Pipeline Work (RETS Pune)
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ── Sortable Tables ──────────────────────────────────────────────
+document.querySelectorAll('table[data-sortable]').forEach(table => {
+  const headers = table.querySelectorAll('thead th');
+  headers.forEach((th, colIdx) => {
+    th.addEventListener('click', () => {
+      const tbody = table.querySelector('tbody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      const asc = !th.classList.contains('sort-asc');
+      // clear all headers
+      headers.forEach(h => h.classList.remove('sort-asc', 'sort-desc'));
+      th.classList.add(asc ? 'sort-asc' : 'sort-desc');
+      rows.sort((a, b) => {
+        const ta = a.cells[colIdx]?.textContent.trim() || '';
+        const tb = b.cells[colIdx]?.textContent.trim() || '';
+        // numeric sort if both look like numbers
+        const na = parseFloat(ta), nb = parseFloat(tb);
+        if (!isNaN(na) && !isNaN(nb)) return asc ? na - nb : nb - na;
+        return asc ? ta.localeCompare(tb) : tb.localeCompare(ta);
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    });
+  });
+});
+
+// ── Global Search ────────────────────────────────────────────────
+const searchInput = document.getElementById('globalSearch');
+const searchCount = document.getElementById('searchCount');
+
+function clearHighlights(node) {
+  if (node.nodeType === 3) return; // text node, skip
+  node.querySelectorAll('mark').forEach(m => {
+    m.replaceWith(document.createTextNode(m.textContent));
+  });
+}
+
+function highlightText(node, re) {
+  if (node.nodeType === 3) {
+    const text = node.textContent;
+    if (!re.test(text)) return null;
+    re.lastIndex = 0;
+    const frag = document.createDocumentFragment();
+    let last = 0, m;
+    while ((m = re.exec(text)) !== null) {
+      frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      const mark = document.createElement('mark');
+      mark.textContent = m[0];
+      frag.appendChild(mark);
+      last = m.index + m[0].length;
+    }
+    frag.appendChild(document.createTextNode(text.slice(last)));
+    return frag;
+  }
+  return null;
+}
+
+function walkHighlight(el, re) {
+  // walk child nodes (text nodes only)
+  for (let i = el.childNodes.length - 1; i >= 0; i--) {
+    const child = el.childNodes[i];
+    if (child.nodeType === 3) {
+      const frag = highlightText(child, re);
+      if (frag) child.replaceWith(frag);
+    } else if (child.nodeType === 1 && child.tagName !== 'MARK' && child.tagName !== 'SCRIPT' && child.tagName !== 'STYLE') {
+      walkHighlight(child, re);
+    }
+  }
+}
+
+function resetSearch() {
+  // remove all marks
+  document.querySelectorAll('mark').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+  // show all cards
+  document.querySelectorAll('.card, .def-item, .tbl tbody tr').forEach(el => el.classList.remove('hidden-by-search'));
+  searchCount.textContent = '';
+}
+
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim();
+  // clear previous
+  resetSearch();
+  if (!q) return;
+
+  const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  let matchCount = 0;
+
+  // Highlight table rows
+  document.querySelectorAll('.tbl tbody tr').forEach(row => {
+    const text = row.textContent;
+    if (re.test(text)) {
+      re.lastIndex = 0;
+      walkHighlight(row, re);
+      matchCount++;
+    } else {
+      re.lastIndex = 0;
+      row.classList.add('hidden-by-search');
+    }
+  });
+
+  // Highlight def-items
+  document.querySelectorAll('.def-item').forEach(item => {
+    const text = item.textContent;
+    if (re.test(text)) {
+      re.lastIndex = 0;
+      walkHighlight(item, re);
+      matchCount++;
+    } else {
+      re.lastIndex = 0;
+      item.classList.add('hidden-by-search');
+    }
+  });
+
+  // Highlight list items
+  document.querySelectorAll('.list li').forEach(li => {
+    const text = li.textContent;
+    if (re.test(text)) {
+      re.lastIndex = 0;
+      walkHighlight(li, re);
+      matchCount++;
+    } else {
+      re.lastIndex = 0;
+    }
+  });
+
+  // Hide empty cards (all children hidden)
+  document.querySelectorAll('.card').forEach(card => {
+    const visible = card.querySelectorAll('.def-item:not(.hidden-by-search), .tbl tbody tr:not(.hidden-by-search), .list li');
+    if (visible.length === 0 && !card.textContent.match(re)) {
+      card.classList.add('hidden-by-search');
+    }
+  });
+
+  re.lastIndex = 0;
+  searchCount.textContent = matchCount ? `${matchCount} matches` : 'no matches';
+});
+
+// clear on Escape
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { searchInput.value = ''; resetSearch(); }
+});
+</script>
+
+</body>
+</html>
